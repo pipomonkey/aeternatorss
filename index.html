@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Aeternators | Our Class</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #000000;
+      --white: #ffffff;
+      --font-nav: Helvetica, Arial, sans-serif;
+      --font-title: 'Archivo Black', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: var(--font-nav);
+      overflow-x: hidden;
+    }
+
+    .navbar {
+      width: min(92%, 1320px);
+      height: 82px;
+      margin: 18px auto 0;
+      padding: 0 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.045);
+      border-radius: 15px;
+      box-shadow: 0 9px 28px rgba(0, 0, 0, 0.085);
+      position: sticky;
+      top: 14px;
+      z-index: 100;
+    }
+
+    .logo {
+      width: 51px;
+      height: 51px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid #eeeeee;
+    }
+
+    .logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #000;
+      font-family: var(--font-nav);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.65px;
+      text-transform: uppercase;
+      transition: opacity 0.25s ease;
+    }
+
+    .nav-links a:hover { opacity: 0.45; }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+      color: #000;
+    }
+
+    .hero {
+      min-height: calc(100svh - 118px);
+      padding: 65px 9% 75px;
+      display: grid;
+      grid-template-columns: 1fr 0.95fr;
+      align-items: center;
+      gap: 58px;
+      overflow: hidden;
+    }
+
+    .hero-text { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+
+    .hero-text h1 {
+      font-family: var(--font-title);
+      font-size: clamp(48px, 6.5vw, 92px);
+      line-height: 0.98;
+      letter-spacing: -3px;
+      font-weight: 400;
+    }
+
+    .hero-text h1 span { display: block; min-height: 1em; white-space: nowrap; }
+
+    .typing-cursor::after {
+      content: "|";
+      display: inline-block;
+      margin-left: 5px;
+      font-family: Arial, sans-serif;
+      font-weight: 400;
+      animation: cursorBlink 0.75s infinite;
+    }
+
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .photo-section {
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      padding: 18px 0;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    }
+
+    .film-track {
+      display: flex;
+      width: max-content;
+      flex-wrap: nowrap;
+      will-change: transform;
+      animation: filmScroll 38s linear infinite;
+      animation-play-state: running;
+    }
+
+    .film-group {
+      display: flex;
+      flex: 0 0 auto;
+      width: max-content;
+      align-items: center;
+      gap: 18px;
+      padding-right: 18px;
+    }
+
+    .photo-card {
+      width: clamp(230px, 27vw, 340px);
+      aspect-ratio: 16 / 10;
+      flex: 0 0 auto;
+      overflow: hidden;
+      border-radius: 7px;
+      background: #eeeeee;
+      box-shadow: 0 7px 22px rgba(0, 0, 0, 0.09);
+      transform: translateY(0);
+      transition: transform 700ms cubic-bezier(.2,.7,.2,1), box-shadow 700ms ease;
+    }
+
+    .photo-card:nth-child(even) { transform: translateY(13px); }
+    .photo-card:hover {
+      transform: translateY(-5px) scale(1.015);
+      box-shadow: 0 13px 30px rgba(0, 0, 0, 0.13);
+    }
+
+    .photo-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @keyframes filmScroll {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+
+
+
+    .about-section {
+      padding: 65px 9% 90px;
+      scroll-margin-top: 120px;
+    }
+
+    .section-eyebrow {
+      margin-bottom: 18px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #777;
+    }
+
+    .about-showcase {
+      min-height: 440px;
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      align-items: center;
+      gap: 35px;
+      padding: 35px;
+      overflow: hidden;
+      background: #f7f7f7;
+      border: 1px solid #eeeeee;
+      border-radius: 20px;
+    }
+
+    .about-brand {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 25px 10px;
+    }
+
+    .about-brand img {
+      display: block;
+      width: clamp(125px, 15vw, 190px);
+      height: clamp(125px, 15vw, 190px);
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,.08);
+      box-shadow: 0 12px 32px rgba(0,0,0,.10);
+    }
+
+    .about-brand h2 {
+      margin-top: 22px;
+      font-family: var(--font-title);
+      font-size: clamp(22px, 3vw, 35px);
+      line-height: 1.1;
+      letter-spacing: -1px;
+    }
+
+    .about-brand p {
+      max-width: 270px;
+      margin-top: 11px;
+      color: #777;
+      font-size: 12px;
+      line-height: 1.7;
+      letter-spacing: .3px;
+    }
+
+    .about-photo-columns {
+      height: 370px;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%);
+    }
+
+    .about-photo-window {
+      min-width: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .about-photo-track {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      will-change: transform;
+    }
+
+    .about-photo-track.down { animation: aboutMoveDown 34s linear infinite; }
+    .about-photo-track.up { animation: aboutMoveUp 34s linear infinite; }
+
+    .about-photo-group {
+      display: flex;
+      flex-direction: column;
+      flex: 0 0 auto;
+      gap: 15px;
+    }
+
+    .about-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: 9px;
+      background: #e5e5e5;
+      box-shadow: 0 6px 18px rgba(0,0,0,.08);
+    }
+
+    .about-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @keyframes aboutMoveUp {
+      from { transform: translateY(0); }
+      to { transform: translateY(calc(-50% - 7.5px)); }
+    }
+
+    @keyframes aboutMoveDown {
+      from { transform: translateY(calc(-50% - 7.5px)); }
+      to { transform: translateY(0); }
+    }
+
+    .about-info-card {
+      margin-top: 24px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 38px;
+      background: #fff;
+      border: 1px solid #ededed;
+      border-radius: 20px;
+      box-shadow: 0 9px 28px rgba(0,0,0,.055);
+    }
+
+    .about-info-block + .about-info-block {
+      border-left: 1px solid #e9e9e9;
+      padding-left: 38px;
+    }
+
+    .about-info-block h3 {
+      margin-bottom: 14px;
+      font-family: var(--font-title);
+      font-size: clamp(19px, 2vw, 25px);
+      font-weight: 400;
+      letter-spacing: -.6px;
+    }
+
+    .about-info-block p {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .about-placeholder {
+      color: #999 !important;
+      font-style: italic;
+    }
+
+
+
+
+    .members-section {
+      padding: 35px 9% 100px;
+      scroll-margin-top: 120px;
+    }
+
+    .members-heading { margin-bottom: 30px; }
+
+    .members-heading h2 {
+      font-family: var(--font-title);
+      font-size: clamp(28px, 4vw, 43px);
+      line-height: 1.1;
+      letter-spacing: -1.2px;
+      font-weight: 400;
+    }
+
+    .members-heading p {
+      margin-top: 10px;
+      color: #777;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .teacher-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 34px;
+    }
+
+    .member-card {
+      min-width: 0;
+      padding: 13px 13px 17px;
+      background: #fff;
+      border: 1px solid #ededed;
+      border-radius: 13px;
+      box-shadow: 0 7px 22px rgba(0,0,0,.045);
+      text-align: center;
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 13px 28px rgba(0,0,0,.09);
+    }
+
+    .teacher-card { width: min(100%, 235px); }
+
+    .member-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #eeeeee, #f8f8f8);
+      color: #999;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    .member-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .member-card h3 {
+      margin-top: 13px;
+      font-family: var(--font-nav);
+      font-size: 12px;
+      line-height: 1.4;
+      font-weight: 800;
+      letter-spacing: .55px;
+      text-transform: uppercase;
+      overflow-wrap: anywhere;
+    }
+
+    .member-role {
+      display: block;
+      margin-top: 5px;
+      color: #888;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .student-grid .member-card:nth-child(37) { grid-column: 2; }
+    .student-grid .member-card:nth-child(38) { grid-column: 3; }
+
+
+
+
+    .kokurikuler-section {
+      padding: 35px 9% 100px;
+      scroll-margin-top: 120px;
+    }
+
+    .kokurikuler-heading {
+      margin-bottom: 22px;
+    }
+
+    .kokurikuler-heading h2,
+    .products-heading h2 {
+      font-family: var(--font-nav);
+      font-size: clamp(23px, 3vw, 32px);
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: -.7px;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 15px;
+      background: #111;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .09);
+    }
+
+    .video-frame video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #111;
+    }
+
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      color: #fff;
+      text-align: center;
+      background: linear-gradient(135deg, #242424, #090909);
+      pointer-events: none;
+      transition: opacity .35s ease;
+    }
+
+    .video-placeholder.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .video-placeholder .play-symbol {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 50%;
+      font-size: 20px;
+      padding-left: 3px;
+    }
+
+    .video-placeholder strong {
+      font-size: 13px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .video-placeholder span {
+      max-width: 430px;
+      color: #bdbdbd;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .products-heading {
+      margin: 48px 0 22px;
+    }
+
+    .products-heading p {
+      margin-top: 8px;
+      color: #777;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .products-grid {
+      width: min(100%, 900px);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(14px, 3vw, 34px);
+    }
+
+    .products-ampersand {
+      font-family: var(--font-title);
+      font-size: clamp(34px, 5vw, 62px);
+      line-height: 1;
+      color: #111;
+      font-weight: 800;
+    }
+
+    .product-card {
+      min-width: 0;
+      padding: 13px 13px 18px;
+      background: #fff;
+      border: 1px solid #ededed;
+      border-radius: 13px;
+      box-shadow: 0 7px 22px rgba(0,0,0,.045);
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 13px 28px rgba(0,0,0,.09);
+    }
+
+    .product-photo {
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #eeeeee, #f8f8f8);
+      color: #999;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    .product-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-card h3 {
+      margin-top: 14px;
+      font-size: 13px;
+      line-height: 1.4;
+      font-weight: 800;
+      letter-spacing: .45px;
+      text-transform: uppercase;
+      overflow-wrap: anywhere;
+    }
+
+    .product-card p {
+      margin-top: 8px;
+      color: #777;
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+
+
+
+    .member-card { cursor: pointer; }
+    .member-lightbox {
+      position: fixed; inset: 0; z-index: 1100; display: none;
+      align-items: center; justify-content: center; padding: 22px;
+      background: rgba(0,0,0,.58); backdrop-filter: blur(9px);
+      -webkit-backdrop-filter: blur(9px);
+    }
+    .member-lightbox.is-open { display: flex; }
+    .member-lightbox-panel {
+      position: relative; display: grid; grid-template-columns: minmax(220px,.85fr) minmax(260px,1fr);
+      gap: 30px; align-items: center; width: min(760px,100%); max-height: 88vh;
+      overflow-y: auto; padding: 34px; border-radius: 16px; background: #fff;
+      box-shadow: 0 25px 80px rgba(0,0,0,.22); animation: memberPopupIn .28s ease both;
+    }
+    @keyframes memberPopupIn { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .member-lightbox-photo { width: 100%; aspect-ratio: 4/5; overflow: hidden; border-radius: 11px; background: #f0f0f0; display:flex; align-items:center; justify-content:center; color:#999; font-size:11px; letter-spacing:1px; }
+    .member-lightbox-photo img { width:100%; height:100%; object-fit:cover; }
+    .member-lightbox-copy .member-popup-eyebrow { color:#888; font-size:10px; letter-spacing:1.4px; text-transform:uppercase; }
+    .member-lightbox-copy h3 { margin:11px 0 14px; font-size:clamp(22px,3vw,30px); line-height:1.15; overflow-wrap:anywhere; }
+    .member-lightbox-copy p { color:#666; font-size:13px; line-height:1.8; white-space:pre-wrap; }
+    .member-lightbox-copy p[hidden] { display:none; }
+    .member-song { width:100%; margin-top:22px; }
+    .member-song[hidden] { display:none; }
+    .member-close { position:absolute; top:12px; right:12px; z-index:2; width:36px; height:36px; border:0; border-radius:50%; background:#f3f3f3; color:#111; font-size:22px; cursor:pointer; }
+    @media (max-width:700px) {
+      .member-lightbox { padding:14px; }
+      .member-lightbox-panel { grid-template-columns:1fr; gap:18px; padding:22px; max-width:430px; }
+      .member-lightbox-photo { width:min(100%,220px); margin:0 auto; }
+      .member-lightbox-copy { text-align:center; padding-top:2px; }
+    }
+
+    @media (max-width: 1000px) {
+      .navbar { padding: 0 24px; }
+      .nav-links { gap: 19px; }
+      .nav-links a { font-size: 10px; }
+      .hero { padding: 55px 6% 65px; gap: 32px; }
+      .photo-card { width: clamp(220px, 31vw, 300px); }
+      .about-section { padding-left: 6%; padding-right: 6%; }
+      .about-showcase { gap: 22px; padding: 25px; }
+      .about-photo-columns { height: 330px; }
+      .about-info-card { padding: 29px; gap: 28px; }
+      .about-info-block + .about-info-block { padding-left: 28px; }
+      .members-section { padding-left: 6%; padding-right: 6%; }
+      .student-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+      .student-grid .member-card:nth-child(37),
+      .student-grid .member-card:nth-child(38) { grid-column: auto; }
+      .kokurikuler-section { padding-left: 6%; padding-right: 6%; }
+      .products-grid { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 17px; }
+    }
+
+    @media (max-width: 700px) {
+      .navbar {
+        width: 92%;
+        height: 70px;
+        margin-top: 12px;
+        padding: 0 19px;
+        border-radius: 13px;
+        top: 10px;
+      }
+
+      .logo { width: 43px; height: 43px; }
+      .menu-toggle { display: block; }
+
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        width: 100%;
+        padding: 23px 22px;
+        background: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.045);
+        border-radius: 13px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.09);
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+      }
+
+      .nav-links.active { display: flex; }
+      .nav-links a { font-size: 12px; }
+
+      .hero {
+        min-height: auto;
+        padding: 82px 7% 55px;
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .hero-text h1 { font-size: clamp(40px, 10.5vw, 72px); letter-spacing: -2px; }
+      .photo-section { margin: 0 -7%; width: calc(100% + 14%); padding: 18px 0 25px; }
+      .film-track { animation-duration: 38s; }
+      .film-group { gap: 13px; padding-right: 13px; }
+      .photo-card { width: 76vw; max-width: 330px; border-radius: 6px; }
+
+      .about-section { padding: 45px 7% 65px; scroll-margin-top: 95px; }
+      .about-showcase {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 22px 17px 18px;
+        border-radius: 16px;
+      }
+      .about-brand { padding: 15px 8px 20px; }
+      .about-brand img { width: 125px; height: 125px; }
+      .about-brand h2 { margin-top: 17px; font-size: 27px; }
+      .about-brand p { margin-top: 8px; }
+      .about-photo-columns { height: 270px; gap: 11px; }
+      .about-photo-track, .about-photo-group { gap: 11px; }
+      .about-photo { border-radius: 7px; }
+      .about-info-card {
+        margin-top: 17px;
+        padding: 25px 22px;
+        grid-template-columns: 1fr;
+        gap: 25px;
+        border-radius: 16px;
+      }
+      .about-info-block + .about-info-block {
+        border-left: 0;
+        border-top: 1px solid #e9e9e9;
+        padding: 24px 0 0;
+      }
+      .about-info-block h3 { margin-bottom: 10px; }
+      .about-info-block p { font-size: 13px; }
+      .members-section { padding: 25px 7% 70px; scroll-margin-top: 95px; }
+      .members-heading { margin-bottom: 23px; }
+      .student-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+      .member-card { padding: 9px 9px 13px; border-radius: 10px; }
+      .teacher-card { width: min(68%, 220px); }
+      .member-card h3 { font-size: 10px; }
+      .member-role { font-size: 8px; }
+      .kokurikuler-section { padding: 25px 7% 70px; scroll-margin-top: 95px; }
+      .kokurikuler-heading { margin-bottom: 17px; }
+      .video-frame { border-radius: 10px; }
+      .video-placeholder .play-symbol { width: 43px; height: 43px; font-size: 16px; }
+      .video-placeholder strong { font-size: 10px; }
+      .video-placeholder span { font-size: 9px; }
+      .products-heading { margin: 35px 0 18px; }
+      .products-grid { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 9px; }
+      .products-ampersand { font-size: clamp(25px, 8vw, 38px); }
+      .product-card { padding: 8px 8px 12px; border-radius: 10px; }
+      .product-card h3 { font-size: 10px; }
+      .product-card p { font-size: 10px; line-height: 1.55; }
+    }
+
+    @media (max-width: 380px) {
+      .hero-text h1 { font-size: 38px; letter-spacing: -1.5px; }
+      .photo-card { width: 79vw; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+
+    .moments-section {
+      padding: 95px 9% 110px;
+      scroll-margin-top: 115px;
+    }
+
+    .moments-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+
+    .moments-heading h2 {
+      font-family: var(--font-title);
+      font-size: clamp(38px, 5.2vw, 68px);
+      line-height: 1;
+      letter-spacing: -2px;
+      margin-top: 9px;
+    }
+
+    .moments-heading p {
+      color: #777;
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 370px;
+      margin-top: 13px;
+    }
+
+    .add-moment-button {
+      flex: 0 0 auto;
+      border: 1px solid #111;
+      background: #111;
+      color: #fff;
+      border-radius: 999px;
+      padding: 13px 21px;
+      font: 600 12px var(--font-nav);
+      letter-spacing: .35px;
+      cursor: pointer;
+      transition: background .25s ease, color .25s ease, transform .25s ease;
+    }
+    .add-moment-button:hover { background: #fff; color: #111; transform: translateY(-2px); }
+
+    .moments-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 17px 0;
+      margin-bottom: 22px;
+      border-top: 1px solid #e9e9e9;
+      border-bottom: 1px solid #e9e9e9;
+    }
+
+    .moment-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .moment-filter {
+      border: 1px solid #e5e5e5;
+      background: #fff;
+      color: #555;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font: 600 10px var(--font-nav);
+      letter-spacing: .55px;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+    .moment-filter:hover, .moment-filter.active { background: #111; border-color: #111; color: #fff; }
+
+    .moments-count { color: #888; font-size: 11px; letter-spacing: .4px; }
+
+    .moments-grid {
+      columns: 3;
+      column-gap: 20px;
+    }
+
+    .moment-card {
+      display: inline-block;
+      width: 100%;
+      margin: 0 0 20px;
+      break-inside: avoid;
+      background: #fff;
+      border: 1px solid #ededed;
+      border-radius: 9px;
+      overflow: hidden;
+      text-align: left;
+      cursor: pointer;
+      padding: 0;
+      color: #111;
+      box-shadow: 0 5px 18px rgba(0,0,0,.035);
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+    .moment-card:hover { transform: translateY(-4px); box-shadow: 0 13px 30px rgba(0,0,0,.09); }
+    .moment-card[hidden] { display: none; }
+    .moment-card img { display: block; width: 100%; height: auto; max-height: 440px; object-fit: cover; background: #eee; }
+    .moment-card-body { padding: 15px 16px 17px; }
+    .moment-card-meta { display: flex; justify-content: space-between; gap: 10px; color: #888; font-size: 9px; letter-spacing: .65px; text-transform: uppercase; margin-bottom: 9px; }
+    .moment-card h3 { font-size: 15px; line-height: 1.35; font-weight: 750; margin-bottom: 7px; }
+    .moment-card p { color: #777; font-size: 12px; line-height: 1.65; }
+
+    .moments-closing {
+      margin-top: 70px;
+      padding: clamp(30px, 5vw, 62px);
+      border-radius: 12px;
+      background: #171717;
+      color: #fff;
+    }
+    .moments-closing h3 { font-family: var(--font-title); font-size: clamp(27px, 4vw, 48px); line-height: 1.12; letter-spacing: -1px; }
+    .moments-closing p { margin-top: 15px; color: #bdbdbd; font-size: 13px; line-height: 1.7; max-width: 520px; }
+
+    .moment-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(0,0,0,.76);
+      backdrop-filter: blur(5px);
+    }
+    .moment-lightbox.is-open { display: flex; }
+    .moment-lightbox-panel {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, .8fr);
+      width: min(960px, 100%);
+      max-height: min(88vh, 760px);
+      overflow: hidden;
+      border-radius: 12px;
+      background: #fff;
+    }
+    .moment-lightbox-image { min-height: 300px; background: #111; display: flex; align-items: center; justify-content: center; }
+    .moment-lightbox-image img { width: 100%; height: 100%; max-height: 78vh; object-fit: contain; }
+    .moment-lightbox-copy { padding: 35px 28px; overflow-y: auto; align-self: center; }
+    .moment-lightbox-copy span { color: #888; font-size: 10px; letter-spacing: .8px; text-transform: uppercase; }
+    .moment-lightbox-copy h3 { margin: 12px 0; font-size: 24px; line-height: 1.2; }
+    .moment-lightbox-copy p { color: #666; font-size: 13px; line-height: 1.8; white-space: pre-wrap; }
+    .moment-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,.95);
+      color: #111;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 2px 12px rgba(0,0,0,.12);
+    }
+
+    @media (max-width: 1000px) {
+      .moments-section { padding-left: 6%; padding-right: 6%; }
+      .moments-grid { columns: 2; }
+    }
+    @media (max-width: 700px) {
+      .moments-section { padding: 70px 7% 80px; scroll-margin-top: 95px; }
+      .moments-heading { align-items: flex-start; flex-direction: column; }
+      .moments-heading h2 { font-size: clamp(37px, 11vw, 58px); }
+      .moments-grid { columns: 2; column-gap: 11px; }
+      .moment-card { margin-bottom: 11px; border-radius: 7px; }
+      .moment-card-body { padding: 11px; }
+      .moment-card h3 { font-size: 12px; }
+      .moment-card p { font-size: 10px; }
+      .moment-card-meta { font-size: 8px; flex-wrap: wrap; }
+      .moment-lightbox-panel { display: block; max-height: 88vh; overflow-y: auto; }
+      .moment-lightbox-image { min-height: 0; max-height: 48vh; }
+      .moment-lightbox-image img { max-height: 48vh; }
+      .moment-lightbox-copy { padding: 22px; }
+      .moment-lightbox-copy h3 { font-size: 20px; }
+    }
+    @media (max-width: 390px) {
+      .moments-grid { columns: 1; }
+    }
+
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <img src="assets/logo.jpg" alt="Aeternators Logo">
+    </div>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about-us">About Us</a></li>
+      <li><a href="#class-member">Our Class Member</a></li>
+      <li><a href="#kokurikuler">Kokurikuler</a></li>
+      <li><a href="#moments">Moments</a></li>
+    </ul>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <h1 id="heroText" aria-label="introducing, aeternators.">
+          <span id="lineOne"></span>
+          <span id="lineTwo"></span>
+        </h1>
+      </div>
+
+      <div class="photo-section" id="photoSection" aria-label="Class photo gallery">
+        <div class="film-track">
+          <div class="film-group">
+            <div class="photo-card"><img src="assets/foto-1.jpg" alt="Class photo 1"></div>
+            <div class="photo-card"><img src="assets/foto-2.jpg" alt="Class photo 2"></div>
+            <div class="photo-card"><img src="assets/foto-3.jpg" alt="Class photo 3"></div>
+            <div class="photo-card"><img src="assets/foto-4.jpg" alt="Class photo 4"></div>
+          </div>
+          <div class="film-group" aria-hidden="true">
+            <div class="photo-card"><img src="assets/foto-1.jpg" alt=""></div>
+            <div class="photo-card"><img src="assets/foto-2.jpg" alt=""></div>
+            <div class="photo-card"><img src="assets/foto-3.jpg" alt=""></div>
+            <div class="photo-card"><img src="assets/foto-4.jpg" alt=""></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="about-us">
+      <p class="section-eyebrow">Get to know us</p>
+
+      <div class="about-showcase">
+        <div class="about-brand">
+          <img src="assets/logo.jpg" alt="Logo Aeternators">
+          <h2>AETERNATORS</h2>
+          <p>Sebuah kelas dengan ribuan memory.</p>
+        </div>
+
+        <div class="about-photo-columns" aria-label="Moving class photo gallery">
+          <div class="about-photo-window">
+            <div class="about-photo-track down">
+              <div class="about-photo-group">
+                <div class="about-photo"><img src="assets/foto-1.jpg" alt="Aeternators class moment"></div>
+                <div class="about-photo"><img src="assets/foto-2.jpg" alt="Aeternators class moment"></div>
+                <div class="about-photo"><img src="assets/foto-3.jpg" alt="Aeternators class moment"></div>
+                <div class="about-photo"><img src="assets/foto-4.jpg" alt="Aeternators class moment"></div>
+              </div>
+              <div class="about-photo-group" aria-hidden="true">
+                <div class="about-photo"><img src="assets/foto-1.jpg" alt=""></div>
+                <div class="about-photo"><img src="assets/foto-2.jpg" alt=""></div>
+                <div class="about-photo"><img src="assets/foto-3.jpg" alt=""></div>
+                <div class="about-photo"><img src="assets/foto-4.jpg" alt=""></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-photo-window">
+            <div class="about-photo-track up">
+              <div class="about-photo-group">
+                <div class="about-photo"><img src="assets/foto-4.jpg" alt="Aeternators class moment"></div>
+                <div class="about-photo"><img src="assets/foto-3.jpg" alt="Aeternators class moment"></div>
+                <div class="about-photo"><img src="assets/foto-2.jpg" alt="Aeternators class moment"></div>
+                <div class="about-photo"><img src="assets/foto-1.jpg" alt="Aeternators class moment"></div>
+              </div>
+              <div class="about-photo-group" aria-hidden="true">
+                <div class="about-photo"><img src="assets/foto-4.jpg" alt=""></div>
+                <div class="about-photo"><img src="assets/foto-3.jpg" alt=""></div>
+                <div class="about-photo"><img src="assets/foto-2.jpg" alt=""></div>
+                <div class="about-photo"><img src="assets/foto-1.jpg" alt=""></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-info-card">
+        <article class="about-info-block">
+          <h3>Class Description</h3>
+          <p class="about-placeholder">Aeternators, sebuah kelas yang dihuni oleh 38 insan hebat dengan kepribadian, mimpi, dan cerita yang berbeda. Bersama seorang guru yang senantiasa membimbing, mengarahkan, dan menjadi bagian dari setiap perjalanan kami. Bukan sekadar ruang untuk belajar, Aeternators adalah tempat di mana kebersamaan tumbuh, kenangan tercipta, dan setiap langkah menjadi bagian dari cerita yang tak terlupakan.</p>
+        </article>
+        <article class="about-info-block">
+          <h3>Our History</h3>
+          <p class="about-placeholder">Aeternators memulai perjalanannya pada tahun 2025 sebagai kelas XI dengan 38 siswa dan Ibu Florensia Sibarani sebagai wali kelas. Bersama beliau, kami melewati banyak pengalaman dan berhasil meraih berbagai prestasi. Memasuki kelas XII, kami melanjutkan cerita bersama Bapak Lamhot Pardosi. Di bawah bimbingan beliau, kami kembali menorehkan prestasi dengan meraih Juara 1 LIGOS (Liga OSIS) cabang sepak bola. Lebih dari sekadar sebuah kelas, Aeternators adalah tentang kebersamaan, cerita, dan kenangan yang kami bangun bersama.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="members-section" id="class-member">
+      <div class="members-heading">
+        <p class="section-eyebrow">The people behind the memories</p>
+        <h2>OUR CLASS MEMBER</h2>
+      </div>
+
+      <div class="teacher-wrap">
+        <article class="member-card teacher-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/teacher.jpg" alt="Lamhot Pardosi" loading="lazy"></div>
+          <h3>LAMHOT PARDOSI</h3>
+          <span class="member-role">Homeroom Teacher</span>
+        </article>
+      </div>
+
+      <div class="student-grid">
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-01.jpg" alt="ADECIUS MIAN PARULIAN SAMOSIR" loading="lazy"></div>
+          <h3>ADECIUS MIAN PARULIAN SAMOSIR</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-02.jpg" alt="ALLUYA FEDERICHA ARITONANG" loading="lazy"></div>
+          <h3>ALLUYA FEDERICHA ARITONANG</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-03.jpg" alt="ANDRIAN SIMANJUNTAK" loading="lazy"></div>
+          <h3>ANDRIAN SIMANJUNTAK</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-04.jpg" alt="AYU BERLIAN PANGARIBUAN" loading="lazy"></div>
+          <h3>AYU BERLIAN PANGARIBUAN</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-05.jpg" alt="BERKAT WIJAYA PASARIBU" loading="lazy"></div>
+          <h3>BERKAT WIJAYA PASARIBU</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-06.jpg" alt="BERTA HOTMARIA SITOHANG" loading="lazy"></div>
+          <h3>BERTA HOTMARIA SITOHANG</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-07.jpg" alt="BRAYEN ANUGRAH TAMBUNAN" loading="lazy"></div>
+          <h3>BRAYEN ANUGRAH TAMBUNAN</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-08.jpg" alt="BRYAN RAFAEL SIANTURI" loading="lazy"></div>
+          <h3>BRYAN RAFAEL SIANTURI</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-09.jpg" alt="CLAUDIA L. S. SIMANULLANG" loading="lazy"></div>
+          <h3>CLAUDIA L. S. SIMANULLANG</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-10.jpg" alt="DHINI AFRILITA SIREGAR" loading="lazy"></div>
+          <h3>DHINI AFRILITA SIREGAR</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-11.jpg" alt="DIMAS MARCELINO SIMBOLON" loading="lazy"></div>
+          <h3>DIMAS MARCELINO SIMBOLON</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-12.jpg" alt="DONAL DAUD SIRAIT" loading="lazy"></div>
+          <h3>DONAL DAUD SIRAIT</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-13.jpg" alt="EDWIN ABEDNEGO HUTAGAOL" loading="lazy"></div>
+          <h3>EDWIN ABEDNEGO HUTAGAOL</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-14.jpg" alt="FARENSIA GULTOM" loading="lazy"></div>
+          <h3>FARENSIA GULTOM</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-15.jpg" alt="FERNANDO RAFAEL PURBA" loading="lazy"></div>
+          <h3>FERNANDO RAFAEL PURBA</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-16.jpg" alt="GLENN STANLEY HIZKIA PANGIHUTAN NABABAN" loading="lazy"></div>
+          <h3>GLENN STANLEY HIZKIA PANGIHUTAN NABABAN</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-17.jpg" alt="GRACE F. SILABAN" loading="lazy"></div>
+          <h3>GRACE F. SILABAN</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-18.jpg" alt="HIZKY GONALO TAMBUNAN" loading="lazy"></div>
+          <h3>HIZKY GONALO TAMBUNAN</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-19.jpg" alt="ILHAM MANGASI TUA NABABAN" loading="lazy"></div>
+          <h3>ILHAM MANGASI TUA NABABAN</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-20.jpg" alt="JESSICA RAHELLA TERESIA TAMPUBOLON" loading="lazy"></div>
+          <h3>JESSICA RAHELLA TERESIA TAMPUBOLON</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-21.jpg" alt="JUDIKA VALIANT HUTAGAOL" loading="lazy"></div>
+          <h3>JUDIKA VALIANT HUTAGAOL</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-22.jpg" alt="KAYLA APRILIA MAGDALENA SILAEN" loading="lazy"></div>
+          <h3>KAYLA APRILIA MAGDALENA SILAEN</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-23.jpg" alt="L. HELMY SAHALA SENDORO" loading="lazy"></div>
+          <h3>L. HELMY SAHALA SENDORO</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-24.jpg" alt="LASTRI SASKIA OMPUSUNGGU" loading="lazy"></div>
+          <h3>LASTRI SASKIA OMPUSUNGGU</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-25.jpg" alt="MARTIN DENLIN MAHULAE" loading="lazy"></div>
+          <h3>MARTIN DENLIN MAHULAE</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-26.jpg" alt="MARULI KAREL MUNTHE" loading="lazy"></div>
+          <h3>MARULI KAREL MUNTHE</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-27.jpg" alt="NANLY GRACE MARITO SIMANJUNTAK" loading="lazy"></div>
+          <h3>NANLY GRACE MARITO SIMANJUNTAK</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-28.jpg" alt="PASKAH IMMANUEL S." loading="lazy"></div>
+          <h3>PASKAH IMMANUEL S.</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-29.jpg" alt="PUTRI S.I. SIMANGUNSONG" loading="lazy"></div>
+          <h3>PUTRI S.I. SIMANGUNSONG</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-30.jpg" alt="RAFAEL HANS HALOMOAN SIMANJUNTAK" loading="lazy"></div>
+          <h3>RAFAEL HANS HALOMOAN SIMANJUNTAK</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-31.jpg" alt="REGUEL C.L. SIRAIT" loading="lazy"></div>
+          <h3>REGUEL C.L. SIRAIT</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-32.jpg" alt="RIANDY GIOVAEL PASARIBU" loading="lazy"></div>
+          <h3>RIANDY GIOVAEL PASARIBU</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-33.jpg" alt="ROTUA R.S PANGARIBUAN" loading="lazy"></div>
+          <h3>ROTUA R.S PANGARIBUAN</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-34.jpg" alt="SARDO LAGO SIMANUNGKALIT" loading="lazy"></div>
+          <h3>SARDO LAGO SIMANUNGKALIT</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-35.jpg" alt="STEVEN BOY FELIX LUMBANTORUAN" loading="lazy"></div>
+          <h3>STEVEN BOY FELIX LUMBANTORUAN</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-36.jpg" alt="TESYA APRILYANTI SARAH SIMANJUNTAK" loading="lazy"></div>
+          <h3>TESYA APRILYANTI SARAH SIMANJUNTAK</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-37.jpg" alt="TRIYA SIMANJUNTAK" loading="lazy"></div>
+          <h3>TRIYA SIMANJUNTAK</h3>
+        </article>
+        <article class="member-card" data-description="Kirimkan ke aku deskripsinya ini mau gimana." data-song="">
+          <div class="member-photo"><img src="assets/members/student-38.jpg" alt="YOSUA LINCOLN MANIK" loading="lazy"></div>
+          <h3>YOSUA LINCOLN MANIK</h3>
+        </article>
+      </div>
+    </section>
+
+    <section class="kokurikuler-section" id="kokurikuler">
+      <div class="kokurikuler-heading">
+        <h2>Apa yang kami buat?</h2>
+      </div>
+
+      <div class="video-frame">
+        <video id="kokurikulerVideo" controls playsinline preload="metadata">
+          <source src="assets/kokurikuler.mp4" type="video/mp4">
+          Browser kamu belum mendukung pemutaran video.
+        </video>
+        <div class="video-placeholder" id="videoPlaceholder">
+          <div class="play-symbol">▶</div>
+          <strong>Video Kokurikuler</strong>
+        </div>
+      </div>
+
+      <div class="products-heading">
+        <h2>Produk Kami</h2>
+      </div>
+
+      <div class="products-grid">
+        <article class="product-card">
+          <div class="product-photo"></div>
+          <h3>BROWNIES KERING</h3>
+        </article>
+        <span class="products-ampersand" aria-label="and">&amp;</span>
+        <article class="product-card">
+          <div class="product-photo"></div>
+          <h3>BAKSO</h3>
+        </article>
+      </div>
+    </section>
+
+
+    <section class="moments-section" id="moments">
+      <div class="moments-heading">
+        <div>
+          <p class="section-eyebrow">The Aeternators Archive</p>
+          <h2>OUR MOMENTS.</h2>
+        </div>
+      </div>
+
+      <div class="moments-toolbar">
+        <div class="moment-filters" role="group" aria-label="Filter moments">
+          <button class="moment-filter active" type="button" data-filter="all">ALL</button>
+          <button class="moment-filter" type="button" data-filter="school-life">SCHOOL LIFE</button>
+          <button class="moment-filter" type="button" data-filter="events">EVENTS</button>
+          <button class="moment-filter" type="button" data-filter="together">TOGETHER</button>
+          <button class="moment-filter" type="button" data-filter="special-days">SPECIAL DAYS</button>
+        </div>
+        <span class="moments-count" id="momentsCount">04 MEMORIES</span>
+      </div>
+
+      <div class="moments-grid" id="momentsGrid">
+        <button class="moment-card" type="button" data-category="school-life" data-image="assets/moments/moment-01.jpg">
+          <img src="assets/moments/moment-01.jpg" alt="Aeternators in the classroom" loading="lazy">
+          <div class="moment-card-body"><div class="moment-card-meta"><span>TKA</span><span>MEMORY 01</span></div><h3>Last day TKA with mam Maria</h3><p>Terimakasih mam Maria atas bimbingannya kami bisa mengerjakan TKA dengan baik</p></div>
+        </button>
+        <button class="moment-card" type="button" data-category="together" data-image="assets/moments/moment-02.jpg">
+          <img src="assets/moments/moment-02.jpg" alt="Aeternators spending time together" loading="lazy">
+          <div class="moment-card-body"><div class="moment-card-meta"><span>HARI GURU NASIONAL</span><span>MEMORY 02</span></div><h3>HARI GURU NASIONAL</h3><p>Different stories, one class, countless memories.</p></div>
+        </button>
+        <button class="moment-card" type="button" data-category="events" data-image="assets/moments/moment-03.jpg">
+          <img src="assets/moments/moment-03.jpg" alt="Aeternators at a class event" loading="lazy">
+          <div class="moment-card-body"><div class="moment-card-meta"><span>LIGA OSIS</span><span>MEMORY 03</span></div><h3>THE WINNER OF LIGA OSIS</h3><p>Dengan perjuangan yang besar, aeternators meraih juara 1 di futsal Liga Osis</p></div>
+        </button>
+        <button class="moment-card" type="button" data-category="special-days" data-image="assets/moments/moment-04.jpg">
+          <img src="assets/moments/moment-04.jpg" alt="A special Aeternators memory" loading="lazy">
+          <div class="moment-card-body"><div class="moment-card-meta"><span>HARI BATIK</span><span>MEMORY 04</span></div><h3>HARI BATIK</h3><p>-</p></div>
+        </button>
+      </div>
+
+      <div class="moments-closing">
+        <h3>MEMORIES FADE.<br>STORIES REMAIN.</h3>
+      </div>
+    </section>
+
+    <div class="member-lightbox" id="memberLightbox" role="dialog" aria-modal="true" aria-label="Member profile">
+      <div class="member-lightbox-panel">
+        <button class="member-close" type="button" id="closeMemberLightbox" aria-label="Close">×</button>
+        <div class="member-lightbox-photo" id="memberPopupPhoto"></div>
+        <div class="member-lightbox-copy">
+          <span class="member-popup-eyebrow" id="memberPopupRole">AETERNATORS MEMBER</span>
+          <h3 id="memberPopupName">MEMBER NAME</h3>
+          <p id="memberPopupDescription"></p>
+          <audio class="member-song" id="memberPopupSong" controls preload="none" hidden></audio>
+        </div>
+      </div>
+    </div>
+
+    <div class="moment-lightbox" id="momentLightbox" role="dialog" aria-modal="true" aria-label="Moment details">
+      <div class="moment-lightbox-panel">
+        <button class="moment-close" type="button" data-close-moment aria-label="Close">×</button>
+        <div class="moment-lightbox-image"><img id="lightboxImage" src="" alt=""></div>
+        <div class="moment-lightbox-copy">
+          <span id="lightboxDate"></span>
+          <h3 id="lightboxTitle"></h3>
+          <p id="lightboxDescription"></p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("active");
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuToggle.textContent = "☰";
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const lineOne = document.getElementById("lineOne");
+    const lineTwo = document.getElementById("lineTwo");
+    const heroText = document.getElementById("heroText");
+
+    const firstText = "introducing,";
+    const secondText = "aeternators.";
+
+    const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+    async function typeText(element, text, speed) {
+      for (const character of text) {
+        element.textContent += character;
+        await wait(speed);
+      }
+    }
+
+    async function eraseText(element, speed) {
+      while (element.textContent.length > 0) {
+        element.textContent = element.textContent.slice(0, -1);
+        await wait(speed);
+      }
+    }
+
+    async function runTypewriter() {
+      while (true) {
+        lineOne.textContent = "";
+        lineTwo.textContent = "";
+
+        // Cursor follows "introducing," while the first line is typed.
+        lineOne.classList.add("typing-cursor");
+        await typeText(lineOne, firstText, 70);
+        await wait(180);
+
+        // Move the cursor to the second line, immediately before typing it.
+        lineOne.classList.remove("typing-cursor");
+        lineTwo.classList.add("typing-cursor");
+        await typeText(lineTwo, secondText, 70);
+
+        // Keep the cursor beside "aeternators." while the headline pauses.
+        await wait(1150);
+
+        // The cursor follows the word as it is erased.
+        await eraseText(lineTwo, 35);
+        lineTwo.classList.remove("typing-cursor");
+        await wait(120);
+
+        lineOne.classList.add("typing-cursor");
+        await eraseText(lineOne, 35);
+        lineOne.classList.remove("typing-cursor");
+
+        await wait(650);
+      }
+    }
+
+    runTypewriter();
+
+    const filmTrack = document.querySelector(".film-track");
+    filmTrack.style.animationPlayState = "running";
+
+    const kokurikulerVideo = document.getElementById("kokurikulerVideo");
+    const videoPlaceholder = document.getElementById("videoPlaceholder");
+
+    kokurikulerVideo.addEventListener("loadeddata", () => {
+      videoPlaceholder.classList.add("is-hidden");
+    });
+
+    kokurikulerVideo.addEventListener("error", () => {
+      videoPlaceholder.classList.remove("is-hidden");
+    });
+
+
+
+
+    const memberLightbox = document.getElementById("memberLightbox");
+    const memberPopupPhoto = document.getElementById("memberPopupPhoto");
+    const memberPopupSong = document.getElementById("memberPopupSong");
+
+    document.querySelectorAll(".member-card").forEach(card => {
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", `Open profile: ${card.querySelector("h3")?.textContent || "Class member"}`);
+    });
+
+    function openMemberProfile(card) {
+      const photo = card.querySelector(".member-photo");
+      memberPopupPhoto.replaceChildren();
+      const photoImage = photo?.querySelector("img");
+      if (photoImage) {
+        const imageCopy = photoImage.cloneNode(true);
+        imageCopy.removeAttribute("loading");
+        memberPopupPhoto.appendChild(imageCopy);
+      }
+      document.getElementById("memberPopupRole").textContent = card.querySelector(".member-role")?.textContent || "AETERNATORS MEMBER";
+      document.getElementById("memberPopupName").textContent = card.querySelector("h3")?.textContent || "MEMBER NAME";
+      const memberDescription = document.getElementById("memberPopupDescription");
+      memberDescription.textContent = card.dataset.description || "";
+      memberDescription.hidden = !memberDescription.textContent.trim();
+
+      const songPath = (card.dataset.song || "").trim();
+      memberPopupSong.pause();
+      memberPopupSong.removeAttribute("src");
+      memberPopupSong.hidden = !songPath;
+      if (songPath) {
+        memberPopupSong.src = songPath;
+        memberPopupSong.load();
+      }
+      memberLightbox.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeMemberProfile() {
+      memberLightbox.classList.remove("is-open");
+      memberPopupSong.pause();
+      memberPopupSong.removeAttribute("src");
+      memberPopupSong.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll(".member-card").forEach(card => {
+      card.addEventListener("click", () => openMemberProfile(card));
+      card.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openMemberProfile(card);
+        }
+      });
+    });
+    document.getElementById("closeMemberLightbox").addEventListener("click", closeMemberProfile);
+    memberLightbox.addEventListener("click", event => {
+      if (event.target === memberLightbox) closeMemberProfile();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && memberLightbox.classList.contains("is-open")) closeMemberProfile();
+    });
+
+    const momentsGrid = document.getElementById("momentsGrid");
+    const momentsCount = document.getElementById("momentsCount");
+    const momentFilters = document.querySelectorAll(".moment-filter");
+    const momentLightbox = document.getElementById("momentLightbox");
+
+    function refreshMomentCount() {
+      const visibleCards = [...momentsGrid.querySelectorAll(".moment-card")]
+        .filter(card => !card.hidden).length;
+      momentsCount.textContent = `${String(visibleCards).padStart(2, "0")} MEMORIES`;
+    }
+
+    momentFilters.forEach(button => {
+      button.addEventListener("click", () => {
+        momentFilters.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        const filter = button.dataset.filter;
+        momentsGrid.querySelectorAll(".moment-card").forEach(card => {
+          card.hidden = filter !== "all" && card.dataset.category !== filter;
+        });
+        refreshMomentCount();
+      });
+    });
+
+    function openMomentDetails(card) {
+      const image = card.dataset.image || card.querySelector("img")?.getAttribute("src") || "";
+      const visibleTitle = card.querySelector(".moment-card-body h3")?.textContent?.trim();
+      const visibleDescription = card.querySelector(".moment-card-body p")?.textContent?.trim();
+      const visibleCategory = card.querySelector(".moment-card-meta span")?.textContent?.trim();
+      const title = visibleTitle || "";
+      const description = visibleDescription || "";
+
+      document.getElementById("lightboxImage").src = image;
+      document.getElementById("lightboxImage").alt = title;
+      document.getElementById("lightboxDate").textContent = visibleCategory || "";
+      document.getElementById("lightboxTitle").textContent = title;
+      document.getElementById("lightboxDescription").textContent = description;
+      momentLightbox.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+    }
+
+    momentsGrid.addEventListener("click", event => {
+      const card = event.target.closest(".moment-card");
+      if (card) openMomentDetails(card);
+    });
+
+    function closeMomentDetails() {
+      momentLightbox.classList.remove("is-open");
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll("[data-close-moment]").forEach(button => {
+      button.addEventListener("click", closeMomentDetails);
+    });
+    momentLightbox.addEventListener("click", event => {
+      if (event.target === momentLightbox) closeMomentDetails();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMomentDetails();
+    });
+
+    refreshMomentCount();
+
+  </script>
+</body>
+</html>
